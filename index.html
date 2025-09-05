@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>RP Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #1e1e2f;
+      color: #ddd;
+      display: flex;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #111827;
+      height: 100vh;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar h2 {
+      color: #00c8ff;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .sidebar a {
+      padding: 12px 20px;
+      text-decoration: none;
+      color: #ccc;
+      display: block;
+      transition: 0.2s;
+    }
+    .sidebar a:hover {
+      background: #00c8ff;
+      color: white;
+    }
+    /* Content */
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+    .card {
+      background: #2a2a3d;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      color: #00c8ff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #444;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #00c8ff;
+      color: white;
+    }
+    input {
+      width: 100px;
+      padding: 5px;
+      text-align: right;
+    }
+    .prime {
+      color: #4caf50;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>RP Panel</h2>
+    <a href="#" onclick="showPage('accueil')">🏠 Accueil</a>
+    <a href="#" onclick="showPage('caisse')">💰 Caisse</a>
+    <a href="#" onclick="showPage('ventes')">📊 Ventes</a>
+    <a href="#" onclick="showPage('commandes')">📦 Commandes</a>
+  </div>
+
+  <div class="content">
+    <div id="accueil" class="page card">
+      <h1>Bienvenue 👋</h1>
+      <p>Ceci est ton tableau de bord RP, tu peux modifier les pages à ta guise.</p>
+    </div>
+
+    <div id="caisse" class="page card" style="display:none;">
+      <h1>Caisse</h1>
+      <p>Gère ici les entrées/sorties fictives pour ton RP.</p>
+    </div>
+
+    <div id="ventes" class="page card" style="display:none;">
+      <h1>Ventes & Primes</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Employé</th>
+            <th>Ventes (€)</th>
+            <th>Prime (10%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sarah</td>
+            <td><input type="number" value="0" min="0" oninput="updatePrime(this)"></td>
+            <td class="prime">0 €</td>
+          </tr>
+          <tr>
+            <td>Mehdi</td>
+            <td><input type="number" value="0" min="0" oninput="updatePrime(this)"></td>
+            <td class="prime">0 €</td>
+          </tr>
+          <tr>
+            <td>Lina</td>
+            <td><input type="number" value="0" min="0" oninput="updatePrime(this)"></td>
+            <td class="prime">0 €</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="commandes" class="page card" style="display:none;">
+      <h1>Commandes</h1>
+      <p>Tu peux afficher ici les commandes passées.</p>
+    </div>
+  </div>
+
+<script>
+  function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+    document.getElementById(pageId).style.display = "block";
+  }
+
+  function updatePrime(input) {
+    let ventes = parseFloat(input.value) || 0;
+    let prime = ventes * 0.10;
+    input.parentElement.nextElementSibling.textContent = prime.toFixed(2) + " €";
+  }
+</script>
+
+</body>
+</html>
